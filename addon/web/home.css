@@ -1,0 +1,29 @@
+center { display: block; max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+.ak-hello { display: flex; justify-content: center; align-items: center; gap: .6rem; text-align: center;
+  font-size: 2.1rem; line-height: 1.25; margin: 1rem 0 2.2rem; animation: ak-in 260ms cubic-bezier(.16,1,.3,1); }
+.ak-hello svg { width: 4.2rem; height: 3.4rem; flex: none; overflow: visible; }
+.ak-label { text-align: left; text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; color: var(--accent); margin-bottom: .6rem; }
+html body center > table { width: 100%; background: transparent !important; border: 0 !important; box-shadow: none !important;
+  border-radius: 0 !important; padding: 0 !important; margin: 0 !important; border-collapse: collapse; backdrop-filter: none !important; }
+html body center > table th { color: var(--soft); font-weight: 400; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+html body center > table td, html body center > table th { border-bottom: 1px solid var(--rule); padding: .55rem .4rem; }
+html body center > table tr.current td { background: transparent !important; }
+html body center > table a.deck { font-size: 1.15rem; }
+html body center > table a.deck:hover { color: var(--accent) !important; text-decoration: none; }
+.ak-more { background: none !important; border: 0 !important; box-shadow: none !important; color: var(--accent) !important;
+  font-style: italic; cursor: pointer; padding: 0 !important; }
+.rh-container { display: block; margin-top: 2.5rem; border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+.rh-container::before { content: "ACTIVITY"; display: block; text-align: left; letter-spacing: .2em; font-size: .75rem; color: var(--accent); margin-bottom: .8rem; }
+.ak-time { text-align: left; color: var(--fg); margin-top: 1rem; }
+.ak-pin { margin-left: .6rem; font-style: normal !important; }
+center { position: relative; }
+.ak-bar { height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; margin: .2rem 0 .4rem; }
+.ak-bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; }
+.ak-done { text-align: left; color: var(--soft); font-size: .85rem; margin-bottom: 1rem; }
+.ak-glide { position: absolute; top: 0; border-radius: 8px; opacity: 0; pointer-events: none;
+  background: color-mix(in srgb, var(--accent) 14%, transparent); transition: transform 180ms cubic-bezier(.16,1,.3,1), opacity 150ms; }
+html body tr.deck:hover, html body tr.deck:hover td { background: transparent !important; }
+tr.ak-enter { animation: ak-in 260ms cubic-bezier(.16,1,.3,1) backwards; animation-delay: min(calc(var(--i) * 35ms), 420ms); }
+.ak-grow { animation: ak-grow 600ms cubic-bezier(.16,1,.3,1); }
+@keyframes ak-grow { from { transform: scaleX(0); } }
+#studiedToday { color: var(--soft); margin-top: 1rem; }

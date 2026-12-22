@@ -1,0 +1,17 @@
+{
+    "name": "",
+    "greetings": ["{time}", "Welcome back", "Ready when you are", "One card at a time", "What are we learning?", "Back at it", "Let’s clear the queue"],
+    "main_decks": [],
+    "font": "-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, sans-serif",
+    "grain": true,
+    "colors": {
+        "dark": {"bg": "#060d24", "fg": "#ece6dc", "soft": "#9aa0b5", "rule": "#2a3563", "accent": "#8fb0ff"},
+        "light": {"bg": "#efe8df", "fg": "#26262b", "soft": "#6e6a6a", "rule": "#cbc2b6", "accent": "#2b57b8"},
+        "mascot": {"pal-body": "#6f9bff", "pal-shade": "#4a76d6", "pal-eyes": "#0b1330", "pal-pale": "#d3dfff", "pal-dark": "#2f55a8"}
+    },
+    "sidebar": ["home", "add", "browse", "stats", "mcp", "theme", "sync"],
+    "sidebar_position": "left",
+    "mascot": "elephant",
+    "popup_every": 20,
+    "hide": ["#spdfControls", "#amboss-qbank-widget", ".timer"]
+}

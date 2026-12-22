@@ -1,0 +1,9 @@
+html body { display: flex !important; flex-direction: column; align-items: center; }
+#ak-finish { order: -1; text-align: center; padding-top: 1.5rem; }
+#ak-finish > svg { width: 6rem; height: 4.9rem; overflow: visible; }
+html body h1 { font-size: 1.7rem; line-height: 1.3; text-align: center; }
+html body a:not(.hitem) { color: var(--accent) !important; text-decoration: underline; }
+/* the stats add-on's table: below the message, smaller, in a quiet card */
+html body #table { order: 2; margin: 2rem auto 3rem !important; padding: .8rem 1.4rem; border: 1px solid var(--rule);
+  border-radius: 16px; font-size: .8rem; }
+html body #table h1, html body #table h2, html body #table h3 { font-size: 1rem; margin: .2rem 0 .6rem; }

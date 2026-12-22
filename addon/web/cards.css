@@ -1,0 +1,4 @@
+html body .cloze, html body .cloze * { color: var(--accent) !important; }
+html body #extra, html body #extra i { color: var(--fg) !important; }
+html.ak-light body .hints { color: var(--accent) !important; }
+.ak-q { min-height: calc(100vh - 80px); display: flex; flex-direction: column; justify-content: center; }

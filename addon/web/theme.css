@@ -1,0 +1,19 @@
+html { background: var(--grain) !important; background-attachment: fixed !important; }
+html body, html body.card.card, html body.nightMode.card, html body .card { background: transparent !important; color: var(--fg) !important; }
+html body, html body *:not(.MathJax):not(mjx-container):not(mjx-container *) { font-family: var(--font) !important; }
+a, .hitem { color: var(--fg); }
+a:hover, .hitem:hover { color: var(--accent); }
+a:active, button:active, .hitem:active { transform: scale(.96); }
+button, a, .hitem { transition: transform 100ms cubic-bezier(.16,1,.3,1), color 150ms, background-color 150ms, opacity 150ms; }
+.hitem, a.deck { display: inline-block; }
+button:hover { filter: brightness(1.12); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--accent); color: var(--bg); }
+tr.deck { transition: background-color 150ms; }
+tr.deck:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+@keyframes ak-in { from { opacity: 0; transform: translateY(6px); } }
+.ak-q > div, #answer, #answer ~ * { animation: ak-in 160ms cubic-bezier(.16,1,.3,1); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { transition: none !important; animation: none !important; }
+  a:active, button:active, .hitem:active { transform: none; opacity: .7; }
+}

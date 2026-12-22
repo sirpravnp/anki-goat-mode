@@ -1,0 +1,5 @@
+__pycache__/
+*.ankiaddon
+addon/meta.json
+addon/user_files/*
+!addon/user_files/.gitkeep

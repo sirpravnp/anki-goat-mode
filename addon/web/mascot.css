@@ -1,0 +1,30 @@
+.ak-ear-l { transform-origin: 3px 5px; animation: ak-flap-l 3.2s ease-in-out infinite; }
+.ak-ear-r { transform-origin: 13px 5px; animation: ak-flap-r 3.2s ease-in-out infinite; }
+.ak-trunk { transform-origin: 8px 6px; animation: ak-swing 3.2s ease-in-out infinite; }
+.ak-pal-eyes { transform-box: fill-box; transform-origin: center; animation: ak-blink 4.5s infinite; }
+.ak-pal:hover { animation: ak-hop 600ms cubic-bezier(.16,1,.3,1); }
+@keyframes ak-flap-l { 0%, 60%, 100% { transform: none; } 70%, 90% { transform: scaleX(.6); } 80% { transform: none; } }
+@keyframes ak-flap-r { 0%, 60%, 100% { transform: none; } 70%, 90% { transform: scaleX(.6); } 80% { transform: none; } }
+@keyframes ak-swing { 25% { transform: rotate(9deg); } 75% { transform: rotate(-9deg); } }
+@keyframes ak-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes ak-hop { 40% { transform: translateY(-10px); } }
+.ak-happy-eyes, .ak-z { display: none; }
+.ak-tear-l, .ak-tear-r { animation: ak-twitch 4s infinite; }
+.ak-tear-r { animation-delay: .2s; }
+.ak-tail, .ak-flip-l, .ak-flip-r { transform-box: fill-box; animation: ak-wag 2.4s ease-in-out infinite; }
+.ak-tail, .ak-flip-l { transform-origin: 0% 100%; }
+.ak-flip-l { transform-origin: 100% 0%; }
+.ak-flip-r { transform-origin: 0% 0%; animation-direction: reverse; }
+.ak-mood-sleep .ak-tear-l, .ak-mood-sleep .ak-tear-r, .ak-mood-sleep .ak-tail, .ak-mood-sleep .ak-flip-l, .ak-mood-sleep .ak-flip-r { animation: none; }
+@keyframes ak-twitch { 0%, 88%, 100% { transform: none; } 92% { transform: translateY(.5px); } }
+@keyframes ak-wag { 50% { transform: rotate(-9deg); } }
+.ak-mood-sleep .ak-pal-eyes { animation: none; transform: scaleY(.25); }
+.ak-mood-sleep .ak-ear-l, .ak-mood-sleep .ak-ear-r, .ak-mood-sleep .ak-trunk { animation: none; }
+.ak-mood-sleep .ak-z { display: inline; animation: ak-snooze 2.6s ease-in-out infinite; }
+.ak-mood-happy .ak-pal-eyes { display: none; }
+.ak-mood-happy .ak-happy-eyes { display: inline; }
+.ak-mood-happy { animation: ak-dance 900ms ease-in-out 3; transform-origin: 50% 100%; }
+.ak-day { text-align: center; color: var(--soft); margin: -1.4rem 0 2rem; font-variant-numeric: tabular-nums; }
+@keyframes ak-snooze { 0% { opacity: 0; transform: translate(0, 1px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translate(1.5px, -2px); } }
+@keyframes ak-dance { 25% { transform: translateY(-9px) rotate(-10deg); } 50% { transform: none; } 75% { transform: translateY(-9px) rotate(10deg); } }
+@media (prefers-reduced-motion: reduce) { .ak-pal, .ak-pal * { animation: none !important; } }
