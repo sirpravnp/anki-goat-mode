@@ -267,6 +267,7 @@ def finished_page(web):
     cfg = config()
     html = (style(font_faces() + variables(cfg) + read("web", "theme.css") + mascot_css() + read("web", "finished.css"))
             + sidebar(cfg, True) + mascot().replace('class="ak-pal"', 'class="ak-pal ak-mood-happy"'))
+    html += finished_day(cfg)
     web.eval(mode_script() + """
 if (!document.getElementById("ak-finish")) {
   const box = document.createElement("div");
@@ -274,6 +275,15 @@ if (!document.getElementById("ak-finish")) {
   box.innerHTML = %s;
   document.body.prepend(box);
 }""" % js(html))
+
+
+def finished_day(cfg):
+    """The day's summary, once nothing is left on the main decks."""
+    roots = main_decks(mw.col.decks.all_names_and_ids(), cfg)[0]
+    cards = stats.today_count()
+    if not (roots and cards and stats.progress({d.id for d in roots}) >= 1):
+        return ""
+    return f'<div class="ak-day">{stats.day_summary(cards)}</div>'
 
 
 # ---- buttons and screen changes ----
@@ -299,11 +309,6 @@ def on_message(handled, message, context):
 def on_state(new_state, old_state):
     cfg = config()
     mw.bottomWeb.setVisible(new_state != "deckBrowser" or not cfg["sidebar"])
-    # finishing your last card goes home, where the mascot celebrates
-    if new_state == "overview" and old_state == "review":
-        roots = main_decks(mw.col.decks.all_names_and_ids(), cfg)[0]
-        if roots and stats.progress({d.id for d in roots}) >= 1:
-            QTimer.singleShot(0, lambda: mw.moveToState("deckBrowser"))
 
 
 def paint_mcp():

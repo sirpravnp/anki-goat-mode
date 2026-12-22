@@ -126,6 +126,12 @@ with open(out + "/animals.html", "w", encoding="utf-8") as f:
             "div{display:flex;align-items:center;gap:60px;margin:14px 30px;width:600px}svg{width:80px;height:65px;overflow:visible;margin-left:auto}"
             "svg~svg{margin-left:0}</style>" + pals)
 
+# the finished page adds the day's summary only when nothing is left
+theme.stats.progress = lambda ids: 1.0
+assert "All done for today" in theme.finished_day(theme.config())
+theme.stats.progress = lambda ids: 0.5
+assert theme.finished_day(theme.config()) == ""
+
 # a typo in main_decks falls back to all decks; an empty sidebar keeps Anki's own bar
 user.update(main_decks=["Nope"], sidebar=[])
 assert '"keep": ["1", "2", "3"]' in home()
