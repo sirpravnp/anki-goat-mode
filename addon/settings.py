@@ -1,9 +1,10 @@
 """The settings window. It edits the same config.json values as the text editor."""
 import copy
+import os
 import re
 
 from aqt.qt import (QAbstractItemView, QCheckBox, QColor, QColorDialog, QComboBox, QDesktopServices, QDialog,
-                    QDialogButtonBox, QFontDatabase, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QLineEdit,
+                    QDialogButtonBox, QFileDialog, QFontDatabase, QImage, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QLineEdit,
                     QIcon, QListWidget, QListWidgetItem, QPixmap, QPlainTextEdit, QPushButton, QSize, QSpinBox, Qt, QTabWidget,
                     QUrl, QVBoxLayout, QWidget)
 
@@ -89,6 +90,18 @@ class Settings(QDialog):
         for key in mascots:
             self.mascot_box.addItem(key.title(), key)
         form.addRow("Mascot", self.mascot_box)
+        self.icon_box = QComboBox()
+        self.icon_box.addItem("Same as mascot", "mascot")
+        for key in mascots:
+            self.icon_box.addItem(key.title(), key)
+        self.icon_box.addItem("My picture", "custom")
+        self.icon_box.addItem("Anki's own", "anki")
+        choose = QPushButton("Choose picture\u2026")
+        choose.clicked.connect(lambda *_: self.choose_icon(files_dir))
+        row = QHBoxLayout()
+        row.addWidget(self.icon_box, 1)
+        row.addWidget(choose)
+        form.addRow("App icon", row)
         form.addRow("Mascot pops up every", self.popup)
         tabs.addTab(page, "General")
 
@@ -161,6 +174,7 @@ class Settings(QDialog):
         for index, svg in enumerate(self.mascots.values()):
             self.mascot_box.setItemIcon(index, picture(svg, cfg["colors"]))
         self.mascot_box.setCurrentIndex(max(0, self.mascot_box.findData(cfg["mascot"])))
+        self.icon_box.setCurrentIndex(max(0, self.icon_box.findData(cfg["icon"])))
         self.font_box.setCurrentText(cfg["font"])
         self.grain.setChecked(cfg["grain"])
         for (group, key), swatch in self.swatches.items():
@@ -170,6 +184,17 @@ class Settings(QDialog):
         chosen = [k for k in cfg["sidebar"] if k in self.buttons]
         for key in chosen + [k for k in self.buttons if k not in chosen]:
             self.button_list.addItem(check_item(self.buttons[key][1], key, key in chosen))
+
+    def choose_icon(self, files_dir):
+        path, _ = QFileDialog.getOpenFileName(self, "Pick an icon picture", "", "Pictures (*.png *.jpg *.jpeg *.icns)")
+        if not path:
+            return
+        picture = QImage(path)
+        if picture.isNull():
+            return
+        os.makedirs(files_dir, exist_ok=True)
+        picture.save(os.path.join(files_dir, "icon.png"))
+        self.icon_box.setCurrentIndex(self.icon_box.findData("custom"))
 
     def move_button(self, step):
         row = self.button_list.currentRow()
@@ -184,7 +209,8 @@ class Settings(QDialog):
                    main_decks=checked_keys(self.deck_list), popup_every=self.popup.value(),
                    font=font_value(self.font_box.currentText()) or self.defaults["font"],
                    grain=self.grain.isChecked(), sidebar=checked_keys(self.button_list),
-                   sidebar_position=self.position.currentData(), mascot=self.mascot_box.currentData())
+                   sidebar_position=self.position.currentData(), mascot=self.mascot_box.currentData(),
+                   icon=self.icon_box.currentData())
         for (group, key), swatch in self.swatches.items():
             cfg["colors"][group][key] = swatch.value
         return cfg

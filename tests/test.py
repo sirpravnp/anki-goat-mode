@@ -8,7 +8,7 @@ import types
 sys.dont_write_bytecode = True
 ADDON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "addon")
 NS = types.SimpleNamespace
-for name in ("aqt", "aqt.qt", "aqt.theme", "pkg"):
+for name in ("aqt", "aqt.qt", "aqt.theme", "aqt.utils", "pkg"):
     sys.modules[name] = types.ModuleType(name)
 sys.modules["pkg"].__path__ = [ADDON]
 
@@ -44,6 +44,9 @@ sys.modules["aqt.qt"].QTimer = Timer
 sys.modules["aqt.qt"].QFontDatabase = NS(addApplicationFont=lambda p: None)
 sys.modules["aqt.qt"].QAction = lambda *a: NS(triggered=NS(connect=lambda f: None))
 sys.modules["aqt.theme"].theme_manager = NS(night_mode=True)
+sys.modules["aqt.utils"].tooltip = lambda *a, **k: None
+# drawing the app icon needs real Qt, so it is left out here
+sys.modules["pkg.icon"] = NS(apply=lambda *a: True)
 
 import importlib.util
 spec = importlib.util.spec_from_file_location("pkg", os.path.join(ADDON, "__init__.py"), submodule_search_locations=[ADDON])

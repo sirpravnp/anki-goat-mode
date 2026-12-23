@@ -6,8 +6,9 @@ from urllib.parse import quote
 from aqt import gui_hooks, mw
 from aqt.qt import QAction, QFontDatabase, QTimer
 from aqt.theme import theme_manager
+from aqt.utils import tooltip
 
-from . import stats
+from . import icon, stats
 
 HERE = os.path.dirname(__file__)
 MCP = "ankimcp-status"
@@ -324,8 +325,15 @@ def paint_mcp():
         "(document.getElementById('ankimcp-status-dot') || {style: {}}).style.color || ''", paint)
 
 
+def apply_icon():
+    if not icon.apply(config(), mascots(), os.path.join(HERE, "user_files")):
+        tooltip("Goat Mode: macOS would not let Anki change its app icon. Allow Anki under "
+                "System Settings > Privacy & Security > App Management.", period=8000)
+
+
 def save_settings(cfg):
     mw.addonManager.writeConfig(__name__, cfg)
+    apply_icon()
     mw.toolbar.draw()
     if mw.state in ("deckBrowser", "overview", "review"):
         mw.moveToState(mw.state)  # redraws the screen with the new look
@@ -364,3 +372,4 @@ gui_hooks.reviewer_did_answer_card.append(count)
 gui_hooks.webview_did_inject_style_into_page.append(finished_page)
 gui_hooks.style_did_init.append(qt_style)
 gui_hooks.profile_did_open.append(sync_mode)
+gui_hooks.profile_did_open.append(apply_icon)

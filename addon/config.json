@@ -12,6 +12,7 @@
     "sidebar": ["home", "add", "browse", "stats", "mcp", "theme", "sync"],
     "sidebar_position": "left",
     "mascot": "elephant",
+    "icon": "mascot",
     "popup_every": 20,
     "hide": ["#spdfControls", "#amboss-qbank-widget", ".timer"]
 }
