@@ -9,10 +9,11 @@
         "light": {"bg": "#efe8df", "fg": "#26262b", "soft": "#6e6a6a", "rule": "#cbc2b6", "accent": "#2b57b8"},
         "mascot": {"pal-body": "#6f9bff", "pal-shade": "#4a76d6", "pal-eyes": "#0b1330", "pal-pale": "#d3dfff", "pal-dark": "#2f55a8"}
     },
-    "sidebar": ["home", "add", "browse", "stats", "mcp", "theme", "sync"],
+    "sidebar": ["home", "add", "browse", "deep", "stats", "mcp", "theme", "sync"],
     "sidebar_position": "left",
     "mascot": "elephant",
     "icon": "mascot",
     "popup_every": 20,
+    "deep_claude": false,
     "hide": ["#spdfControls", "#amboss-qbank-widget", ".timer"]
 }

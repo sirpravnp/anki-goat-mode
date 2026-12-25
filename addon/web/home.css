@@ -27,3 +27,5 @@ tr.ak-enter { animation: ak-in 260ms cubic-bezier(.16,1,.3,1) backwards; animati
 .ak-grow { animation: ak-grow 600ms cubic-bezier(.16,1,.3,1); }
 @keyframes ak-grow { from { transform: scaleX(0); } }
 #studiedToday { color: var(--soft); margin-top: 1rem; }
+.ak-deep { margin: 1.2rem 0; color: var(--fg); }
+.ak-deep button { margin-left: 1rem; }

@@ -15,7 +15,7 @@ MCP = "ankimcp-status"
 EASES = {4: "Easy", 3: "Good", 2: "Hard", 1: "Again"}
 # name: (tooltip, label)
 BUTTONS = {"home": ("Home (D)", "Home"), "add": ("Add cards (A)", "Add"), "browse": ("Browse (B)", "Browse"),
-           "stats": ("Stats (T)", "Stats"), "mcp": ("AnkiMCP status", "AnkiMCP"), "theme": ("Light / dark", "Theme"),
+           "deep": ("Deep review (Ctrl+Shift+D)", "Deep"), "stats": ("Stats (T)", "Stats"), "mcp": ("AnkiMCP status", "AnkiMCP"), "theme": ("Light / dark", "Theme"),
            "sync": ("Sync (Y)", "Sync")}
 SCREENS = {"DeckBrowser", "Overview", "Reviewer", "TopToolbar", "BottomToolbar",
            "DeckBrowserBottomBar", "OverviewBottomBar", "ReviewerBottomBar"}
@@ -246,6 +246,8 @@ def count(reviewer, card, ease):
         return
     html = mascot() + f"<p><b>Last {len(answers)} cards</b><br>{summary(answers)}</p>"
     answers.clear()
+    if getattr(mw, "contanki", None):  # buzz the controller with the popup
+        mw.contanki.eval("buzz(500)")
     css = mascot_css() + read("web", "popup.css")
     mw.web.eval("""
 document.getElementById("ak-pop")?.remove();
@@ -289,6 +291,11 @@ def finished_day(cfg):
 
 # ---- buttons and screen changes ----
 
+def deep_button():
+    from . import deep
+    deep.mark() if mw.state == "review" else deep.start()
+
+
 def on_message(handled, message, context):
     if message.startswith("ak_pin:"):
         did = int(message.split(":", 1)[1])
@@ -298,7 +305,7 @@ def on_message(handled, message, context):
     elif message.startswith("ak_nav:"):
         key = message.split(":", 1)[1]
         actions = {"home": lambda: mw.moveToState("deckBrowser"), "add": mw.onAddCard, "browse": mw.onBrowse,
-                   "stats": mw.onStats, "sync": mw.on_sync_button_clicked, "theme": toggle_theme,
+                   "deep": deep_button, "stats": mw.onStats, "sync": mw.on_sync_button_clicked, "theme": toggle_theme,
                    "mcp": mw.toolbar.link_handlers.get(MCP)}
         if actions.get(key):
             actions[key]()
@@ -373,3 +380,5 @@ gui_hooks.webview_did_inject_style_into_page.append(finished_page)
 gui_hooks.style_did_init.append(qt_style)
 gui_hooks.profile_did_open.append(sync_mode)
 gui_hooks.profile_did_open.append(apply_icon)
+
+from . import deep  # noqa: E402,F401  registers its own hooks

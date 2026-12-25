@@ -6,6 +6,16 @@ A configurable look for Anki desktop: your colors, fonts, icons, button layout a
 - Side bar in place of the top and bottom buttons
 - Mascot that sleeps, wakes and celebrates, and reports your answers every N cards
 - Light and dark, reduced motion respected
+- Deep review: press **Deep** (Ctrl+Shift+D) on a card you miss to park it, then study the parked cards together
+
+## Deep review
+
+While studying, **Deep** records the card as Again and buries it. Press **Start** on the home screen to
+see the list in Browse, add or remove cards, then review them in a filtered deck called "Deep Review".
+Every card in that final list counts as failed today, and suspended ones you added are unsuspended.
+
+Optional: tick **Ask Claude for related cards** in Theme settings to have look-alike cards suggested.
+It needs Claude Code signed in on your computer and sends card text to Anthropic.
 - Your mascot, or a picture you pick, as Anki's Dock and app icon
 
 ## Install

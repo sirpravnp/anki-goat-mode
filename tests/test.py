@@ -47,6 +47,14 @@ sys.modules["aqt.theme"].theme_manager = NS(night_mode=True)
 sys.modules["aqt.utils"].tooltip = lambda *a, **k: None
 # drawing the app icon needs real Qt, so it is left out here
 sys.modules["pkg.icon"] = NS(apply=lambda *a: True)
+# deep review's Anki imports
+for name, attrs in {"anki": {}, "anki.scheduler": {}, "anki.scheduler.v3": {"CardAnswer": NS(AGAIN=0)},
+                    "anki.utils": {"strip_html": lambda s: s}, "aqt.operations": {"QueryOp": None}}.items():
+    sys.modules[name] = types.ModuleType(name)
+    sys.modules[name].__dict__.update(attrs)
+sys.modules["aqt"].dialogs = None
+sys.modules["aqt.qt"].QPushButton = sys.modules["aqt.qt"].QToolBar = None
+sys.modules["aqt.utils"].showWarning = lambda *a: None
 
 import importlib.util
 spec = importlib.util.spec_from_file_location("pkg", os.path.join(ADDON, "__init__.py"), submodule_search_locations=[ADDON])
@@ -146,6 +154,22 @@ for expected in ([2], []):
     theme.on_message((False, None), "ak_pin:2", None)
     assert saved["ak_pinned"] == expected
 
+# deep review: Claude is not contacted unless switched on, and an ordinary deck with our name is left alone
+import pkg.deep as deep
+import pkg.related as related
+got = []
+mw.addonManager.getConfig = lambda n: {"deep_claude": False}
+related.ask_claude = lambda *a: (_ for _ in ()).throw(AssertionError("Claude was contacted"))
+related.expand("card", "1", 3, got.append)
+assert got == [[]]
+col.decks.id_for_name, col.decks.is_filtered = lambda n: 9, lambda d: False
+assert deep.clash() and deep.waiting() == []
+
 with open(os.path.join(ADDON, "config.json"), encoding="utf-8") as f:
     json.load(f)
+# every file must at least parse, including ones this test cannot import
+for n in os.listdir(ADDON):
+    if n.endswith(".py"):
+        with open(os.path.join(ADDON, n), encoding="utf-8") as f:
+            compile(f.read(), n, "exec")
 print("checks passed; previews in", out)

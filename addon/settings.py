@@ -103,6 +103,8 @@ class Settings(QDialog):
         row.addWidget(choose)
         form.addRow("App icon", row)
         form.addRow("Mascot pops up every", self.popup)
+        self.deep_claude = QCheckBox("Ask Claude for related cards (sends card text to Anthropic)")
+        form.addRow("Deep review", self.deep_claude)
         tabs.addTab(page, "General")
 
         # look
@@ -171,6 +173,7 @@ class Settings(QDialog):
         for deck in self.decks + [d for d in cfg["main_decks"] if d not in self.decks]:
             self.deck_list.addItem(check_item(deck, deck, deck in cfg["main_decks"]))
         self.popup.setValue(cfg["popup_every"])
+        self.deep_claude.setChecked(cfg["deep_claude"])
         for index, svg in enumerate(self.mascots.values()):
             self.mascot_box.setItemIcon(index, picture(svg, cfg["colors"]))
         self.mascot_box.setCurrentIndex(max(0, self.mascot_box.findData(cfg["mascot"])))
@@ -207,6 +210,7 @@ class Settings(QDialog):
         cfg.update(name=self.name.text().strip(),
                    greetings=[line.strip() for line in self.greetings.toPlainText().splitlines() if line.strip()],
                    main_decks=checked_keys(self.deck_list), popup_every=self.popup.value(),
+                   deep_claude=self.deep_claude.isChecked(),
                    font=font_value(self.font_box.currentText()) or self.defaults["font"],
                    grain=self.grain.isChecked(), sidebar=checked_keys(self.button_list),
                    sidebar_position=self.position.currentData(), mascot=self.mascot_box.currentData(),

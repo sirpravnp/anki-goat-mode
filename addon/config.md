@@ -12,11 +12,12 @@ Changes show the next time a screen is drawn. Restart Anki after changing `font`
 | `font` | A CSS font list. Use an installed font or one from `user_files/fonts`. |
 | `grain` | `true` for the grainy background, `false` for flat. |
 | `colors` | `dark` and `light` palettes, plus the mascot's three colors. |
-| `sidebar` | Buttons and their order: home, add, browse, stats, mcp, theme, sync. `[]` keeps Anki's top bar. `mcp` only shows with the AnkiMCP add-on. |
+| `sidebar` | Buttons and their order: home, add, browse, deep, stats, mcp, theme, sync. `[]` keeps Anki's top bar. `mcp` only shows with the AnkiMCP add-on. |
 | `sidebar_position` | `left`, `right`, `top` or `bottom`. |
 | `mascot` | `elephant`, `tiger`, `panda`, `fox`, `frog`, `penguin`, `owl`, `rabbit`, or `custom` for your own file. |
 | `icon` | Anki's Dock and app icon: `mascot` (follows your mascot), a mascot name, `custom` (`user_files/icon.png`) or `anki` for the original. |
 | `popup_every` | The mascot reports your answers every N cards. `0` turns it off. |
+| `deep_claude` | `true` lets deep review ask Claude for related cards. Needs [Claude Code](https://claude.com/claude-code) signed in, and sends card text to Anthropic. |
 | `hide` | CSS selectors for things from other add-ons you want hidden. |
 
 ## Your own fonts, mascot and icons
